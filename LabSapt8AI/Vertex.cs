@@ -8,11 +8,25 @@ namespace CursSapt8AI
 {
     public class Vertex
     {
+        public static Random random = new Random();
+        public static int maxX = 800;
+        public static int maxY = 600;
+
         public int id;
         public string name;
         public PointF location;
         public int size;
         public Color fillColor;
+
+        public Vertex(Vertex clone)
+        {
+            this.id = clone.id;
+            this.name = clone.name;
+            this.size = clone.size;
+            this.fillColor = clone.fillColor;
+            float x = random.Next(maxX), y = random.Next(maxY);
+            this.location = new PointF(x, y);   
+        }
 
         public Vertex(int id, string data)
         {

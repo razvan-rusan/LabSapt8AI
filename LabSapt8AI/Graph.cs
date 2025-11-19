@@ -12,8 +12,31 @@ namespace CursSapt8AI
     {
         public List<Vertex> vertices;
         List<Edge> edges;
-        bool[,] mA; //matrice adiacenta
+        static bool[,] mA; //matrice adiacenta
+        
+    // pentru ca clonele raman cu aceeasi matrice de adiacenta
+        
 
+        public Graph(Graph clone)
+        {
+            this.vertices = new List<Vertex>();
+            this.edges = new List<Edge>();
+            for (int i = 0; i < clone.vertices.Count; i++)
+            {
+                this.vertices.Add(new Vertex(clone.vertices[i]));
+            }
+            foreach (Edge edge in clone.edges)
+            {
+                this.edges.Add(
+                    new Edge(
+                        this.vertices[edge.a.id], 
+                        this.vertices[edge.b.id], 
+                        edge.pound
+                        )
+                    );
+            }
+            //mA = new bool[clone.vertices.Count, clone.vertices.Count];
+        }
         public Graph(string filename)
         {
             vertices = [];

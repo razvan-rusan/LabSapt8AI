@@ -7,7 +7,7 @@ namespace LabSapt8AI
     {
         Graphics g;
         Bitmap b;
-        Graph demo;
+        Graph sablon;
 
         public Form1()
         {
@@ -19,9 +19,18 @@ namespace LabSapt8AI
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            demo = new Graph(@"../../../DateIn.txt");
-            demo.Draw(g);
-            listBox1.Items.Add(demo.fadec().ToString("0.000"));
+            sablon = new Graph(@"../../../DateIn.txt");
+            sablon.Draw(g);
+
+            Graph p1 = new Graph(sablon);
+            p1.Draw(g);
+
+            Graph p2 = new Graph(sablon);
+            p2.Draw(g);
+
+            listBox1.Items.Add(sablon.fadec().ToString("0.000"));
+            listBox1.Items.Add(p1.fadec().ToString("0.000"));
+            listBox1.Items.Add(p2.fadec().ToString("0.000"));
             pictureBox1.Image = b;
         }
     }
